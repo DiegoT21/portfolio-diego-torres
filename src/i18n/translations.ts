@@ -14,6 +14,17 @@ export type PressItem = {
   featured?: boolean
 }
 
+export type PersonalItem = {
+  id: string
+  tag: string
+  title: string
+  description: string
+  image: string
+  imageAlt: string
+  stack: string[]
+  playHref: string
+}
+
 export type LocaleContent = {
   meta: { title: string; lang: string }
   profile: {
@@ -43,6 +54,10 @@ export type LocaleContent = {
     pressTitle: string
     pressSubtitle: string
     viewOnLinkedin: string
+    personalSection: string
+    personalTitle: string
+    personalSubtitle: string
+    play: string
     skillsSection: string
     skillsTitle: string
     contactSection: string
@@ -72,6 +87,7 @@ export type LocaleContent = {
   services: ServiceItem[]
   process: ProcessStep[]
   press: PressItem[]
+  personal: PersonalItem[]
   projects: Project[]
   skillGroups: SkillGroup[]
   navLinks: { href: string; label: string }[]
@@ -116,9 +132,14 @@ export const translations: Record<Locale, LocaleContent> = {
       pressTitle: 'Fuera del código',
       pressSubtitle: 'Entrevistas, certificaciones y eventos donde he presentado y representado mi trabajo.',
       viewOnLinkedin: 'Ver en LinkedIn',
-      skillsSection: '05 — Habilidades',
+      personalSection: '05 — Por gusto',
+      personalTitle: 'Lo que hago cuando nadie me lo pide',
+      personalSubtitle:
+        'Juegos y proyectos que armo por curiosidad. No son encargos: muestran en qué se me va el tiempo.',
+      play: 'Jugar',
+      skillsSection: '06 — Habilidades',
       skillsTitle: 'Stack y herramientas',
-      contactSection: '06 — Contacto',
+      contactSection: '07 — Contacto',
       contactTitle: '¿Hablamos de tu próximo proyecto?',
       contactSubtitle:
         'Abierto a colaboraciones, prácticas profesionales y proyectos donde pueda aportar en frontend, backend o integración full stack.',
@@ -177,6 +198,19 @@ export const translations: Record<Locale, LocaleContent> = {
         description: 'Participé en ExpoTech 2026 de la mano de Posper Panamá.',
         image: '/press-expotech.webp',
         imageAlt: 'Diego Torres en ExpoTech 2026',
+      },
+    ],
+    personal: [
+      {
+        id: 'ogochi',
+        tag: 'Juego · Godot 4',
+        title: "O'Gochi",
+        description:
+          'Un tamagotchi en pixel art. La mascota nace de un huevo, crece, y hay que alimentarla, bañarla y dejarla dormir. Dibujé la criatura, las habitaciones y la interfaz, y dejé una versión lista para jugar en el navegador.',
+        image: '/personal/ogochi.webp',
+        imageAlt: "Ícono de O'Gochi, una mascota violeta de pixel art",
+        stack: ['Godot 4', 'GDScript', 'Pixel art'],
+        playHref: 'https://diegot21.github.io/ogochi/',
       },
     ],
     projects: [
@@ -347,6 +381,7 @@ export const translations: Record<Locale, LocaleContent> = {
       { href: '#sobre-mi', label: 'Sobre mí' },
       { href: '#servicios', label: 'Servicios' },
       { href: '#proyectos', label: 'Proyectos' },
+      { href: '#personal', label: 'Personal' },
       { href: '#habilidades', label: 'Habilidades' },
       { href: '#contacto', label: 'Contacto' },
     ],
@@ -383,9 +418,14 @@ export const translations: Record<Locale, LocaleContent> = {
       pressTitle: 'Beyond the code',
       pressSubtitle: 'Interviews, certifications, and events where I have presented and represented my work.',
       viewOnLinkedin: 'View on LinkedIn',
-      skillsSection: '05 — Skills',
+      personalSection: '05 — For fun',
+      personalTitle: 'What I build when nobody asks',
+      personalSubtitle:
+        'Games and projects I make out of curiosity. They are not client work: they show where my time goes.',
+      play: 'Play',
+      skillsSection: '06 — Skills',
       skillsTitle: 'Stack and tools',
-      contactSection: '06 — Contact',
+      contactSection: '07 — Contact',
       contactTitle: "Let's talk about your next project",
       contactSubtitle:
         'Open to collaborations, internships, and projects where I can contribute across frontend, backend, or full stack integration.',
@@ -444,6 +484,19 @@ export const translations: Record<Locale, LocaleContent> = {
         description: 'I took part in ExpoTech 2026 together with Posper Panamá.',
         image: '/press-expotech.webp',
         imageAlt: 'Diego Torres at ExpoTech 2026',
+      },
+    ],
+    personal: [
+      {
+        id: 'ogochi',
+        tag: 'Game · Godot 4',
+        title: "O'Gochi",
+        description:
+          'A pixel-art tamagotchi. The pet hatches from an egg, grows up, and needs food, a bath, and sleep. I drew the creature, the rooms, and the interface, and shipped a version you can play in the browser.',
+        image: '/personal/ogochi.webp',
+        imageAlt: "O'Gochi app icon, a purple pixel-art pet",
+        stack: ['Godot 4', 'GDScript', 'Pixel art'],
+        playHref: 'https://diegot21.github.io/ogochi/',
       },
     ],
     projects: [
@@ -614,6 +667,7 @@ export const translations: Record<Locale, LocaleContent> = {
       { href: '#sobre-mi', label: 'About' },
       { href: '#servicios', label: 'Services' },
       { href: '#proyectos', label: 'Projects' },
+      { href: '#personal', label: 'Personal' },
       { href: '#habilidades', label: 'Skills' },
       { href: '#contacto', label: 'Contact' },
     ],

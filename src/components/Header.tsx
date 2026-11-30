@@ -61,7 +61,7 @@ export function Header() {
           &lt;diego /&gt;
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Main">
           {t.navLinks.map((link) => {
             const id = link.href.replace('#', '')
             const active = activeId === id

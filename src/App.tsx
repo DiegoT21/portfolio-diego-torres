@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { MouseGlow } from './components/MouseGlow'
+import { Personal } from './components/Personal'
 import { Press } from './components/Press'
 import { Projects } from './components/Projects'
 import { ScrollProgressBar } from './components/ScrollProgressBar'
@@ -30,6 +31,7 @@ function App() {
             <Services />
             <Projects />
             <Press />
+            <Personal />
             <Skills />
             <Contact />
           </main>
