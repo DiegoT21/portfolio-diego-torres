@@ -98,6 +98,8 @@ const projectLinks = {
   smarthabit: 'https://github.com/fundestddelgado/PA12-SMARTHABIT-PROYECTO-FINAL',
   smarthabitDemo: 'https://smart-habit-dashboard.vercel.app/',
   github: 'https://github.com/DiegoT21',
+  codeMode: 'https://github.com/DiegoT21/Code-Mode-MCP-',
+  codeModeRelease: 'https://github.com/DiegoT21/Code-Mode-MCP-/releases/latest',
 }
 
 export const translations: Record<Locale, LocaleContent> = {
@@ -254,6 +256,47 @@ export const translations: Record<Locale, LocaleContent> = {
             src: '/projects/smarthabit/analisis.webp',
             alt: 'Análisis avanzado de consumo en SmartHabit IA',
             caption: 'Análisis',
+          },
+        ],
+      },
+      {
+        id: 'code-mode',
+        title: 'Code Mode MCP',
+        subtitle: 'Un solo MCP para todos los demás',
+        description:
+          'Herramienta de código abierto que mete los servidores MCP de Claude, Cursor, VS Code y otras apps detrás de un gateway de 3 herramientas. El modelo busca, escribe un poco de código y al chat solo vuelve la respuesta. En un ejemplo del panel, la misma tarea pasó de unos 6.500 tokens a unos 600.',
+        highlights: [
+          'Un botón mueve los servidores al gateway, con copia de respaldo y deshacer',
+          'Los resultados grandes se quedan en la máquina; al chat llega solo lo que importa',
+          'Panel local en español e inglés: inventario, uso, sandbox e historial',
+          'Instalador para Windows, macOS y Linux, y también con npx',
+        ],
+        stack: ['Node.js', 'JavaScript', 'MCP'],
+        badge: 'Código abierto · MIT',
+        metrics: [
+          { value: '3', label: 'Herramientas del gateway' },
+          { value: '≈6.5k', label: 'MCP clásico, un ejemplo' },
+          { value: '≈600', label: 'Con Code Mode' },
+        ],
+        links: [
+          { label: 'Repositorio', href: projectLinks.codeMode },
+          { label: 'Instalador', href: projectLinks.codeModeRelease },
+        ],
+        images: [
+          {
+            src: '/projects/code-mode/how-it-works.webp',
+            alt: 'Diagrama de Code Mode MCP: el gateway filtra y solo devuelve el resumen',
+            caption: 'Cómo funciona',
+          },
+          {
+            src: '/projects/code-mode/setup.webp',
+            alt: 'Pantalla de configuración que mueve los servidores MCP a Code Mode',
+            caption: 'Configuración',
+          },
+          {
+            src: '/projects/code-mode/sandbox.webp',
+            alt: 'Sandbox de Code Mode comparando tokens del MCP clásico contra el gateway',
+            caption: 'Sandbox',
           },
         ],
       },
@@ -540,6 +583,47 @@ export const translations: Record<Locale, LocaleContent> = {
             src: '/projects/smarthabit/analisis.webp',
             alt: 'SmartHabit IA advanced consumption analytics',
             caption: 'Analytics',
+          },
+        ],
+      },
+      {
+        id: 'code-mode',
+        title: 'Code Mode MCP',
+        subtitle: 'One MCP for all the others',
+        description:
+          'Open source tool that puts the MCP servers from Claude, Cursor, VS Code, and other apps behind a 3-tool gateway. The model searches, writes a little code, and only the answer comes back to the chat. In one example from the panel, the same task dropped from about 6,500 tokens to about 600.',
+        highlights: [
+          'One button moves the servers into the gateway, with a backup and undo',
+          'Large results stay on the machine; the chat only receives what matters',
+          'Local panel in English and Spanish: inventory, usage, sandbox, and history',
+          'Installer for Windows, macOS, and Linux, plus npx',
+        ],
+        stack: ['Node.js', 'JavaScript', 'MCP'],
+        badge: 'Open source · MIT',
+        metrics: [
+          { value: '3', label: 'Gateway tools' },
+          { value: '≈6.5k', label: 'Classic MCP, one example' },
+          { value: '≈600', label: 'With Code Mode' },
+        ],
+        links: [
+          { label: 'Repository', href: projectLinks.codeMode },
+          { label: 'Installer', href: projectLinks.codeModeRelease },
+        ],
+        images: [
+          {
+            src: '/projects/code-mode/how-it-works.webp',
+            alt: 'Code Mode MCP diagram: the gateway filters and only the summary comes back',
+            caption: 'How it works',
+          },
+          {
+            src: '/projects/code-mode/setup.webp',
+            alt: 'Setup screen that moves MCP servers into Code Mode',
+            caption: 'Setup',
+          },
+          {
+            src: '/projects/code-mode/sandbox.webp',
+            alt: 'Code Mode sandbox comparing classic MCP tokens with the gateway',
+            caption: 'Sandbox',
           },
         ],
       },
