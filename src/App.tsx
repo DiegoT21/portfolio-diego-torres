@@ -1,10 +1,12 @@
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Background3D, TiltController } from './components/Effects3D'
 import { EasterEgg } from './components/EasterEgg'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { MouseGlow } from './components/MouseGlow'
+import { Press } from './components/Press'
 import { Projects } from './components/Projects'
 import { ScrollProgressBar } from './components/ScrollProgressBar'
 import { Services } from './components/Services'
@@ -16,19 +18,24 @@ function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <div className="relative min-h-screen bg-bg text-text">
+        <div className="relative min-h-screen text-text">
+          <Background3D />
+          <TiltController />
           <MouseGlow />
           <ScrollProgressBar />
           <Header />
-          <main id="main-content">
+          <main id="main-content" className="relative z-10">
             <Hero />
             <About />
             <Services />
             <Projects />
+            <Press />
             <Skills />
             <Contact />
           </main>
-          <Footer />
+          <div className="relative z-10">
+            <Footer />
+          </div>
           <EasterEgg />
         </div>
       </LanguageProvider>

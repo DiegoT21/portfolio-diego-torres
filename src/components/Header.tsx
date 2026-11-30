@@ -8,7 +8,7 @@ import { ThemeToggle } from './ThemeToggle'
 export function Header() {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 24)
   const [logoAnimating, setLogoAnimating] = useState(false)
 
   const sectionIds = t.navLinks.map((link) => link.href.replace('#', ''))
@@ -16,8 +16,13 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
+    // the browser may restore the scroll position after the first render
+    const frame = requestAnimationFrame(onScroll)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {

@@ -4,6 +4,15 @@ export type Locale = 'es' | 'en'
 
 export type ServiceItem = { title: string; description: string }
 export type ProcessStep = { step: string; title: string; description: string }
+export type PressItem = {
+  id: string
+  tag: string
+  title: string
+  description: string
+  image: string
+  imageAlt: string
+  featured?: boolean
+}
 
 export type LocaleContent = {
   meta: { title: string; lang: string }
@@ -30,6 +39,10 @@ export type LocaleContent = {
     servicesTitle: string
     servicesSubtitle: string
     processTitle: string
+    pressSection: string
+    pressTitle: string
+    pressSubtitle: string
+    viewOnLinkedin: string
     skillsSection: string
     skillsTitle: string
     contactSection: string
@@ -58,6 +71,7 @@ export type LocaleContent = {
   about: string[]
   services: ServiceItem[]
   process: ProcessStep[]
+  press: PressItem[]
   projects: Project[]
   skillGroups: SkillGroup[]
   navLinks: { href: string; label: string }[]
@@ -98,9 +112,13 @@ export const translations: Record<Locale, LocaleContent> = {
       projectsSubtitle:
         'Desde proyectos premiados con IA hasta plataformas web en producción y productos privados bajo confidencialidad.',
       confidentialNote: 'Sin detalles públicos del producto',
-      skillsSection: '04 — Habilidades',
+      pressSection: '04 — Prensa y eventos',
+      pressTitle: 'Fuera del código',
+      pressSubtitle: 'Entrevistas, certificaciones y eventos donde he presentado y representado mi trabajo.',
+      viewOnLinkedin: 'Ver en LinkedIn',
+      skillsSection: '05 — Habilidades',
       skillsTitle: 'Stack y herramientas',
-      contactSection: '05 — Contacto',
+      contactSection: '06 — Contacto',
       contactTitle: '¿Hablamos de tu próximo proyecto?',
       contactSubtitle:
         'Abierto a colaboraciones, prácticas profesionales y proyectos donde pueda aportar en frontend, backend o integración full stack.',
@@ -140,6 +158,26 @@ export const translations: Record<Locale, LocaleContent> = {
       { step: '02', title: 'Diseño', description: 'Defino flujos, estructura y una UI clara antes de codear.' },
       { step: '03', title: 'Desarrollo', description: 'Construyo frontend, backend e integraciones con código mantenible.' },
       { step: '04', title: 'Deploy', description: 'Pruebas, optimización y despliegue listo para producción.' },
+    ],
+    press: [
+      {
+        id: 'tvn',
+        tag: 'TVN · Samsung Innovation Campus · 2026',
+        title: 'Entrevista para TVN',
+        description:
+          'TVN me entrevistó en el Samsung Innovation Campus, donde recibí mi certificación con SmartHabit IA.',
+        image: '/press-tvn.webp',
+        imageAlt: 'Diego Torres entrevistado por TVN en el Samsung Innovation Campus',
+        featured: true,
+      },
+      {
+        id: 'expotech',
+        tag: 'ExpoTech 2026 · Ciudad de Panamá',
+        title: 'ExpoTech 2026',
+        description: 'Participé en ExpoTech 2026 de la mano de Posper Panamá.',
+        image: '/press-expotech.webp',
+        imageAlt: 'Diego Torres en ExpoTech 2026',
+      },
     ],
     projects: [
       {
@@ -341,9 +379,13 @@ export const translations: Record<Locale, LocaleContent> = {
       projectsSubtitle:
         'From award-winning AI projects to production web platforms and confidential pre-launch products.',
       confidentialNote: 'No public product details',
-      skillsSection: '04 — Skills',
+      pressSection: '04 — Press & events',
+      pressTitle: 'Beyond the code',
+      pressSubtitle: 'Interviews, certifications, and events where I have presented and represented my work.',
+      viewOnLinkedin: 'View on LinkedIn',
+      skillsSection: '05 — Skills',
       skillsTitle: 'Stack and tools',
-      contactSection: '05 — Contact',
+      contactSection: '06 — Contact',
       contactTitle: "Let's talk about your next project",
       contactSubtitle:
         'Open to collaborations, internships, and projects where I can contribute across frontend, backend, or full stack integration.',
@@ -383,6 +425,26 @@ export const translations: Record<Locale, LocaleContent> = {
       { step: '02', title: 'Design', description: 'I define flows, structure, and a clear UI before coding.' },
       { step: '03', title: 'Build', description: 'I ship frontend, backend, and integrations with maintainable code.' },
       { step: '04', title: 'Deploy', description: 'Testing, optimization, and production-ready release.' },
+    ],
+    press: [
+      {
+        id: 'tvn',
+        tag: 'TVN · Samsung Innovation Campus · 2026',
+        title: 'TVN interview',
+        description:
+          'TVN interviewed me at Samsung Innovation Campus, where I received my certification with SmartHabit IA.',
+        image: '/press-tvn.webp',
+        imageAlt: 'Diego Torres being interviewed by TVN at Samsung Innovation Campus',
+        featured: true,
+      },
+      {
+        id: 'expotech',
+        tag: 'ExpoTech 2026 · Panama City',
+        title: 'ExpoTech 2026',
+        description: 'I took part in ExpoTech 2026 together with Posper Panamá.',
+        image: '/press-expotech.webp',
+        imageAlt: 'Diego Torres at ExpoTech 2026',
+      },
     ],
     projects: [
       {

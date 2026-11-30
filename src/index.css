@@ -91,10 +91,11 @@ body {
 
 .mouse-glow {
   background: radial-gradient(
-    420px circle at var(--x, 50%) var(--y, 50%),
-    color-mix(in srgb, var(--color-accent) 8%, transparent),
-    transparent 50%
+    closest-side,
+    color-mix(in srgb, var(--color-accent) 9%, transparent),
+    transparent
   );
+  will-change: transform;
 }
 
 .scroll-progress > div {
@@ -103,29 +104,210 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: perspective(1100px) translate3d(0, 40px, -120px) rotateX(12deg) scale(0.95);
+  transform-origin: 50% 100%;
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+.reveal-exit {
+  height: 100%;
+}
+
+/*
+ * Fly-through scrolling: each block travels toward you from deep in the tunnel as it
+ * enters the viewport and rushes past the camera as it leaves. Progress is tied to the
+ * scroll position (not time), runs off the main thread, and needs no JS.
+ */
+@supports (animation-timeline: view()) {
+  .reveal {
+    --dir: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: fly-in linear both;
+    animation-timeline: view();
+    /* short range: content is fully readable soon after it shows up */
+    animation-range: entry 0% entry min(100%, 260px);
+    transform-origin: 50% 80%;
+  }
+
+  /* alternate sides inside grids so cards sweep in from the left and right */
+  .reveal:nth-child(odd) {
+    --dir: -1;
+  }
+
+  .reveal:nth-child(even) {
+    --dir: 1;
+  }
+
+  .reveal-exit {
+    animation: fly-out linear both;
+    animation-timeline: view();
+    /* only the last 180px of a block fade, so tall cards stay readable while on screen */
+    animation-range: exit calc(100% - 180px) exit 100%;
+    transform-origin: 50% 100%;
+  }
+}
+
+/* perspective() lives in each keyframe so every block recedes around its own center (no overlap) */
+@keyframes fly-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(calc(var(--dir) * 24px), 40px, -420px)
+      rotateY(calc(var(--dir) * -14deg)) rotateX(10deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes fly-out {
+  from {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 0, 140px);
+  }
+}
+
+.card-hover,
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card-hover[data-tilting='true'],
+.tilt[data-tilting='true'] {
+  transition:
+    transform 0.08s linear,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .card-hover {
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
+  /* translucent without backdrop-filter: blurring a live WebGL canvas every frame is costly */
+  background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+}
+
+/* moving glare that follows the pointer */
+.card-hover::after,
+.tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--gx) var(--gy),
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.card-hover:hover::after,
+.tilt:hover::after {
+  opacity: 1;
 }
 
 .card-hover:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
+  box-shadow:
+    0 18px 50px color-mix(in srgb, var(--color-accent) 14%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+/* animated gradient text */
+.text-shimmer {
+  background-size: 250% 100%;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 250% 50%;
+  }
+}
+
+/* levitating profile card */
+.float-3d {
+  animation: float-3d 6s ease-in-out infinite;
+}
+
+@keyframes float-3d {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* spinning conic halo behind the profile photo */
+.halo {
+  position: absolute;
+  inset: -3px;
+  border-radius: 1.9rem;
+  background: conic-gradient(from var(--halo-angle, 0deg), var(--color-accent), var(--color-accent-2), transparent 55%, var(--color-accent));
+  filter: blur(14px);
+  opacity: 0.6;
+  animation: halo-spin 6s linear infinite;
+}
+
+@property --halo-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes halo-spin {
+  to {
+    --halo-angle: 360deg;
+  }
+}
+
+/* cursor blink for the typed role */
+.caret::after {
+  content: '▍';
+  margin-left: 2px;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* section headings glow-in line */
+h2 {
+  position: relative;
 }
 
 .btn-primary {
@@ -188,14 +370,24 @@ body {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-exit {
     opacity: 1;
     transform: none;
+    animation: none;
     transition: none;
   }
 
-  .card-hover:hover {
-    transform: none;
+  .card-hover,
+  .tilt {
+    transform: none !important;
+  }
+
+  .float-3d,
+  .halo,
+  .text-shimmer,
+  .caret::after {
+    animation: none;
   }
 
   .award-badge {

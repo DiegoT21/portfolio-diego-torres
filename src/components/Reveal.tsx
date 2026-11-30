@@ -8,8 +8,11 @@ type RevealProps = {
 
 export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
+  // reduced motion, or scroll-driven CSS animations available (they handle the entrance themselves)
   const [visible, setVisible] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      CSS.supports('animation-timeline: view()'),
   )
 
   useEffect(() => {
@@ -36,7 +39,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       className={`reveal ${visible ? 'reveal-visible' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      {children}
+      <div className="reveal-exit">{children}</div>
     </div>
   )
 }

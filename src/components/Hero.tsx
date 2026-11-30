@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, Code2, Mail, Share2 } from 'lucide-react'
 import { SITE } from '../data/portfolio'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -6,29 +6,27 @@ import { useTheme } from '../theme/ThemeContext'
 import { CvDownloadButton } from './CvDownloadButton'
 import { Reveal } from './Reveal'
 
+function Typewriter({ text }: { text: string }) {
+  const [count, setCount] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0,
+  )
+
+  useEffect(() => {
+    if (count >= text.length) return
+    const id = window.setTimeout(() => setCount((c) => c + 1), count === 0 ? 500 : 38)
+    return () => window.clearTimeout(id)
+  }, [count, text])
+
+  return (
+    <span className="caret" aria-label={text}>
+      <span aria-hidden>{text.slice(0, count)}</span>
+    </span>
+  )
+}
+
 export function Hero() {
   const { t } = useLanguage()
   const { resolved } = useTheme()
-
-  useEffect(() => {
-    const el = document.querySelector<HTMLElement>('.glow')
-    if (!el) return
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-
-    const onMove = (event: PointerEvent) => {
-      const rect = el.parentElement?.getBoundingClientRect()
-      if (!rect) return
-      const x = ((event.clientX - rect.left) / rect.width) * 100
-      const y = ((event.clientY - rect.top) / rect.height) * 100
-      el.style.setProperty('--x', `${x}%`)
-      el.style.setProperty('--y', `${y}%`)
-    }
-
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [])
 
   return (
     <section id="inicio" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
@@ -46,12 +44,14 @@ export function Hero() {
 
               <h1 className="max-w-3xl text-[2rem] font-bold leading-tight tracking-tight sm:text-4xl md:text-6xl">
                 {t.ui.greeting}{' '}
-                <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
+                <span className="text-shimmer bg-gradient-to-r from-accent via-accent-2 to-accent bg-clip-text text-transparent">
                   {SITE.name}
                 </span>
               </h1>
 
-              <p className="mt-3 font-mono text-base text-accent md:text-lg">{t.profile.role}</p>
+              <p className="mt-3 min-h-7 font-mono text-base text-accent md:text-lg">
+                <Typewriter key={t.profile.role} text={t.profile.role} />
+              </p>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
                 {t.profile.tagline}
               </p>
@@ -101,7 +101,8 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={120} className="order-first lg:order-none lg:justify-self-end">
-            <div className="relative mx-auto w-fit lg:mx-0">
+            <div className="tilt float-3d relative mx-auto w-fit lg:mx-0">
+              <div className="halo" />
               <div
                 className={`absolute -inset-3 rounded-[1.75rem] blur-2xl ${
                   resolved === 'light'

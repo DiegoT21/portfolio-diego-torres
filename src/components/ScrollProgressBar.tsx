@@ -1,32 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function ScrollProgressBar() {
-  const [progress, setProgress] = useState(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0
+    const update = () => {
+      frame = 0
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement
       const max = scrollHeight - clientHeight
-      setProgress(max > 0 ? (scrollTop / max) * 100 : 0)
+      const ratio = max > 0 ? scrollTop / max : 0
+      if (barRef.current) barRef.current.style.transform = `scaleX(${ratio})`
+      trackRef.current?.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
     }
 
-    onScroll()
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (
     <div
+      ref={trackRef}
       className="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-border/40"
       role="progressbar"
-      aria-valuenow={Math.round(progress)}
+      aria-valuenow={0}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label="Scroll progress"
     >
       <div
-        className="h-full w-full origin-left bg-gradient-to-r from-accent to-accent-2 transition-transform duration-150 ease-out motion-reduce:transition-none"
-        style={{ transform: `scaleX(${progress / 100})` }}
+        ref={barRef}
+        className="h-full w-full origin-left bg-gradient-to-r from-accent to-accent-2"
+        style={{ transform: 'scaleX(0)' }}
       />
     </div>
   )
